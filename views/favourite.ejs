@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-[arial] bg-gray-50 min-h-screen">
+    <!-- Navbar -->
+    <%- include("partials/navbar") %>
+
+    <!-- Container -->
+    <main class="max-w-4xl mx-auto mt-10 p-6">
+      <h1 class="text-3xl font-bold text-indigo-600 mb-8 text-center">
+        ⭐ Favourite Quotes
+      </h1>
+
+      <% if (favouriteQuotes.length === 0) { %>
+      <p class="text-center text-gray-600 text-lg">
+        No favourite quotes yet. Add some from the home or random quote page!
+      </p>
+      <% } else { %>
+      <div class="space-y-6">
+        <% favouriteQuotes.forEach((favouriteQuote) => { %>
+        <!-- Quote Card -->
+        <div
+          class="bg-white border-l-4 border-yellow-400 shadow-md rounded-lg p-6"
+        >
+          <p class="text-xl italic font-semibold text-gray-800">
+            “<%= favouriteQuote.quote %>”
+          </p>
+          <p class="mt-3 text-gray-600 font-medium">
+            — <%= favouriteQuote.author %>
+          </p>
+          <p class="text-sm text-gray-500">
+            Category: <%= favouriteQuote.category %>
+          </p>
+
+          <!-- Actions -->
+          <div class="mt-4 flex justify-end">
+            <form
+              action="/favourite/delete/<%= favouriteQuote.id %>"
+              method="POST"
+            >
+              <button
+                class="bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition font-medium"
+              >
+                Remove from Favourites
+              </button>
+            </form>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <% } %>
+    </main>
+    <%- include("partials/footer") %>
+  </body>
+</html>

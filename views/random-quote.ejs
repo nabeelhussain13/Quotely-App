@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-[arial] bg-gray-50 min-h-screen">
+    <!-- Navbar -->
+    <%- include("partials/navbar") %>
+
+    <!-- Container -->
+    <main
+      class="max-w-2xl mx-auto mt-16 p-6 bg-white shadow-md rounded-lg text-center"
+    >
+      <h1 class="text-2xl font-bold text-indigo-600 mb-6">Random Quote</h1>
+
+      <!-- Quote Card -->
+      <div class="bg-gray-100 p-6 rounded-lg shadow-inner">
+        <p class="text-xl italic font-semibold text-gray-800">
+          “<%= randomQuote.quote %>”
+        </p>
+        <p class="mt-4 text-gray-600 font-medium">
+          — <%= randomQuote.author %>
+        </p>
+        <p class="text-sm text-gray-500 mt-1">
+          Category: <%= randomQuote.category %>
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-6 flex justify-center gap-4">
+        <form action="/favourite" method="POST">
+          <input type="hidden" name="id" value="<%= randomQuote.id %>" />
+          <button
+            type="submit"
+            class="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700 transition font-medium"
+          >
+            Add to Favourite
+          </button>
+        </form>
+
+        <a href="/random-quote">
+          <button
+            class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg shadow hover:bg-gray-300 transition font-medium"
+          >
+            Next Quote
+          </button>
+        </a>
+      </div>
+    </main>
+    <%- include("partials/footer") %>
+  </body>
+</html>

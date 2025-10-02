@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-[arial] bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <%- include("partials/navbar") %>
+
+    <!-- Page Heading -->
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-3xl font-bold text-indigo-600 mb-6 text-center">
+        Welcome to Quotely
+      </h1>
+
+      <!-- Quotes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <% quotes.forEach((quote) => { %>
+        <div
+          class="bg-white shadow-md rounded-xl p-6 flex flex-col justify-between"
+        >
+          <!-- Quote Text -->
+          <p class="text-lg font-semibold italic text-gray-900 mb-3">
+            “<%= quote.quote %>”
+          </p>
+
+          <!-- Author & Category -->
+          <div class="text-sm text-gray-600 mb-4">
+            <span class="block font-medium">— <%= quote.author %></span>
+            <span class="block text-xs text-indigo-500"
+              ><%= quote.category %></span
+            >
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <form action="/favourite" method="POST">
+              <input type="hidden" name="id" value="<%= quote.id %>" />
+              <button
+                type="submit"
+                class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition"
+              >
+                Add to Favourite
+              </button>
+            </form>
+
+            <a href="/edit-quote/<%= quote.id %>">
+              <button
+                class="bg-gray-200 text-gray-800 px-3 py-1 rounded-lg text-sm hover:bg-gray-300 transition"
+              >
+                Edit
+              </button>
+            </a>
+
+            <form action="/delete-quote/<%= quote.id %>" method="POST">
+              <button
+                type="submit"
+                class="bg-red-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-red-600 transition"
+              >
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <%- include("partials/footer") %>
+  </body>
+</html>

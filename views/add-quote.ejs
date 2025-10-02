@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-[arial] bg-gray-50 min-h-screen">
+    <!-- Navbar -->
+    <%- include("partials/navbar") %>
+
+    <!-- Container -->
+    <main class="max-w-3xl mx-auto mt-10 p-6 bg-white shadow-md rounded-lg">
+      <h1 class="text-2xl font-bold text-indigo-600 mb-6">Add a New Quote</h1>
+
+      <form action="/add-quote" method="POST" class="space-y-5">
+        <!-- Quote Text -->
+        <div>
+          <label
+            for="quote"
+            class="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Quote
+          </label>
+          <textarea
+            id="quote"
+            name="quote"
+            rows="5"
+            placeholder="Write your inspiring quote here..."
+            class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none text-gray-800 text-lg italic font-semibold"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Author -->
+        <div>
+          <label
+            for="author"
+            class="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Author
+          </label>
+          <input
+            type="text"
+            id="author"
+            name="author"
+            placeholder="Enter author name"
+            class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            required
+          />
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label
+            for="category"
+            class="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Category
+          </label>
+          <input
+            type="text"
+            id="category"
+            name="category"
+            placeholder="e.g. Motivation, Love, Life"
+            class="w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            class="bg-indigo-600 text-white px-5 py-2 rounded-lg shadow hover:bg-indigo-700 transition font-medium"
+          >
+            Add Quote
+          </button>
+        </div>
+      </form>
+    </main>
+    <%- include("partials/footer") %>
+  </body>
+</html>
