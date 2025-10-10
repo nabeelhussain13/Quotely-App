@@ -41,7 +41,8 @@ exports.getEditQuote = (req, res, next) => {
 };
 
 exports.postEditQuote = (req, res, next) => {
-  const { id, quote, author, category } = req.body;
+  const id = req.params.quoteId;
+  const { quote, author, category } = req.body;
   const quoteObj = new Quote(quote, author, category);
   quoteObj.id = id;
   quoteObj.saveQuote();
